@@ -6,6 +6,30 @@ var utils = require('./support/utils');
 
 describe('res', function(){
   describe('.redirect(url)', function(){
+    it('should throw if the redirect argument is not defined', function () {
+      var app = express()
+
+      app.use(function (req, res) {
+        res.redirect(undefined)
+      })
+
+      request(app)
+      .get('/')
+      .expect(500, done)
+    })
+
+    it('should throw if the redirect argument is not a string', function () {
+      var app = express()
+
+      app.use(function (req, res) {
+        res.redirect(301)
+      })
+
+      request(app)
+      .get('/')
+      .expect(500, done)
+    })
+
     it('should default to a 302 redirect', function(done){
       var app = express();
 
